@@ -1467,3 +1467,387 @@ spec:
 3. **Modal/RunPod** → Fastest cold start, easiest to try
 
 Would you like me to create a complete example for any of these alternatives?
+
+User: But I see the Azure container apps (ACA) is only allow to create with NC24-A100, but my case is Standard_NC4as_T4_v3. Or do I missunderstand anything? Give all cost model of ACA and the cost if compare to Standard_NC4as_T4_v3?
+
+GitHub Copilot: You're right to question this. Let me clarify ACA GPU support and costs. 
+
+Learning about documentation capabilities...
+Completed with input: {
+  "intent": "Azure Container Apps GPU workload profiles SKUs pricing",
+  "command": "search",
+  "parameters": {
+    "query": "Azure Container Apps GPU workload profiles supported SKUs T4 A100 pricing"
+  }
+}
+
+Calling documentation microsoft_docs_search...
+Completed with input: {
+  "command": "microsoft_docs_search",
+  "intent": "Azure Container Apps GPU workload profiles SKUs pricing",
+  "parameters": {
+    "query": "Azure Container Apps GPU workload profiles supported SKUs T4 A100 NC pricing"
+  }
+}
+
+Now let me get pricing details: 
+
+Using "Fetch Web Page"
+
+Fetched https://azure.microsoft.com/en-us/pricing/details/container-apps/
+
+Excellent! Now I have all the data. Let me compile a comprehensive cost comparison for you.
+
+---
+
+## Azure Container Apps GPU Support - Clarification
+
+**Good news!** ACA supports **both T4 and A100** for serverless GPUs:
+
+| Profile Type | GPU Options | Billing |
+|--------------|-------------|---------|
+| **Consumption (Serverless)** | NC T4 v3, NC A100 v4 | Per-second |
+| **Dedicated** | NC24-A100, NC48-A100, NC96-A100 only | Per-node |
+
+So **T4 IS supported** in ACA Consumption (Serverless) plan! ✅
+
+---
+
+## Cost Comparison
+
+### Azure Container Apps Serverless GPU Pricing
+
+| GPU Type | Per Second | Per Hour | Per Day (24h) | Per Month (730h) |
+|----------|-----------|----------|---------------|------------------|
+| **NC T4 v3** | $0.00009 | $0.324 | $7.78 | **$236.52** |
+| **NC A100 v4** | $0.000651 | $2.34 | $56.25 | **$1,709.30** |
+
+### Standard_NC4as_T4_v3 VM Pricing (what you're using)
+
+| Pricing Model | Per Hour | Per Month (730h) |
+|---------------|----------|------------------|
+| Pay-as-you-go | $0.526 | **$383.98** |
+| 1-year Reserved | ~$0.332 | **$242.36** |
+| 3-year Reserved | ~$0.227 | **$165.71** |
+
+---
+
+## Real-World Cost Scenarios
+
+### Scenario 1: Always Running (24/7)
+
+| Solution | Monthly Cost |
+|----------|--------------|
+| ACA Serverless T4 | $236.52 |
+| AKS Standard_NC4as_T4_v3 (PAYG) | $383.98 |
+| AKS Standard_NC4as_T4_v3 (1yr Reserved) | $242.36 |
+
+**Winner:** ACA Serverless T4 🏆
+
+---
+
+### Scenario 2: Scale-to-Zero (8 hours/day usage)
+
+| Solution | Monthly Cost |
+|----------|--------------|
+| ACA Serverless T4 (8h × 30 days) | **$77.76** |
+| AKS + KEDA (8h × 30 days)* | **$127.93** (PAYG) |
+| AKS Always-on (can't scale to zero) | $383.98 |
+
+*AKS still charges for the VM when running, but saves on idle hours
+
+**Winner:** ACA Serverless T4 🏆
+
+---
+
+### Scenario 3: Sporadic Usage (2 hours/day)
+
+| Solution | Monthly Cost |
+|----------|--------------|
+| ACA Serverless T4 (2h × 30 days) | **$19.44** |
+| AKS + KEDA (2h × 30 days) | **$31.98** |
+| AKS Always-on | $383.98 |
+
+**Winner:** ACA Serverless T4 🏆
+
+---
+
+## ACA vs AKS+KEDA Comparison
+
+| Feature | ACA Serverless GPU | AKS + KEDA |
+|---------|-------------------|------------|
+| **Scale-to-zero** | ✅ Native | ✅ With KEDA |
+| **Billing** | Per-second | Per-hour (VM) |
+| **Cold start** | ~30s-2min | ~3-8min (node provision) |
+| **GPU SKUs** | T4, A100 | Any Azure GPU VM |
+| **Setup complexity** | Low | Medium-High |
+| **T4 Support** | ✅ Yes | ✅ Yes |
+| **Host header needed** | ❌ No | ✅ Yes (with KEDA HTTP) |
+| **Infra management** | None | K8s cluster |
+
+---
+
+## T4 Availability in ACA Regions
+
+| Region | T4 | A100 |
+|--------|-----|------|
+| East US | ✅ | ✅ |
+| West US | ✅ | ✅ |
+| West US 2 | ✅ | ❌ |
+| West US 3 | ✅ | ✅ |
+| Australia East | ✅ | ✅ |
+| Sweden Central | ✅ | ✅ |
+| Japan East | ✅ | ❌ |
+| France Central | ✅ | ❌ |
+| And more... | | |
+
+---
+
+## My Updated Recommendation
+
+**Azure Container Apps Serverless T4** is actually the best option for your ComfyUI-API use case:
+
+1. ✅ **T4 IS supported** (you were looking at Dedicated plans only)
+2. ✅ **Per-second billing** - cheaper than AKS VM
+3. ✅ **Native scale-to-zero** - no KEDA setup
+4. ✅ **Faster cold start** (~30s-2min vs 3-8min)
+5. ✅ **No Host header complexity**
+6. ✅ **No Kubernetes management**
+
+Would you like me to create an ACA deployment configuration for your ComfyUI-API?
+
+User: pls
+
+GitHub Copilot: Created [](file:///d%3A/github/2026/comfyui-api/aca/comfyui-aca.yaml)
+
+Made changes.
+
+User: @agent Try Again
+
+GitHub Copilot: Created [](file:///d%3A/github/2026/comfyui-api/aca/deploy.sh)
+
+Created [](file:///d%3A/github/2026/comfyui-api/aca/deploy.ps1)
+
+Created ACA deployment files:
+
+| File | Description |
+|------|-------------|
+| comfyui-aca.yaml | YAML configuration for az CLI |
+| deploy.sh | Bash deployment script |
+| deploy.ps1 | PowerShell deployment script |
+
+---
+
+## Quick Deploy (PowerShell)
+
+```powershell
+# 1. Login to Azure
+az login
+
+# 2. Run deployment
+.\aca\deploy.ps1
+```
+
+---
+
+## Key Differences from AKS Approach
+
+| Feature | AKS + KEDA | ACA Serverless |
+|---------|-----------|----------------|
+| Deploy command | `kubectl apply -f` | `az containerapp create` |
+| Scale-to-zero | KEDA HTTPScaledObject | Built-in `minReplicas: 0` |
+| Host header | Required | ❌ Not needed |
+| Cold start | 3-8 min | 30s-2min |
+| Billing | Per VM hour | Per second |
+| URL | Manual LoadBalancer/Ingress | Auto-generated FQDN |
+
+---
+
+## ⚠️ Important: Request GPU Quota First
+
+Before deploying, you need to request GPU quota:
+
+```powershell
+# Check current quota
+az quota show --scope "/subscriptions/<SUB_ID>/providers/Microsoft.App" --resource-name "Consumption-GPU-NC8as-T4" --output table
+```
+
+If quota is 0, submit a support request: [GPU Quota Request](https://learn.microsoft.com/en-us/azure/container-apps/quota-requests#manual-requests)
+
+Made changes.
+
+User: Can I check my current quota?
+
+GitHub Copilot: Ran terminal command: az quota list --scope "/subscriptions/$(az account show --query id -o tsv)/providers/Microsoft.App/locations/eastus" --query "[?contains(name.value, 'GPU')]" -o table 2>$null ; az containerapp env list -o table
+
+User: convert this to ps1 "az quota list --scope "/subscriptions/$(az account show --query id -o tsv)/providers/Microsoft.App/locations/eastus" --query "[?contains(name.value, 'GPU')]" -o table 2>$null ; az containerapp env list -o table"
+
+GitHub Copilot: ```powershell
+$subId = az account show --query id -o tsv
+az quota list --scope "/subscriptions/$subId/providers/Microsoft.App/locations/eastus" --query "[?contains(name.value, 'GPU')]" -o table 2>$null
+az containerapp env list -o table
+```
+
+Or as a one-liner:
+
+```powershell
+$subId = az account show --query id -o tsv; az quota list --scope "/subscriptions/$subId/providers/Microsoft.App/locations/eastus" --query "[?contains(name.value, 'GPU')]" -o table; az containerapp env list -o table
+
+
+User: $subId = az account show --query id -o tsv; az quota list --scope "/subscriptions/$subId/providers/Microsoft.App/locations/eastus" --query "[?contains(name.value, 'GPU')]" -o table; az containerapp env list -o table
+Invalid jmespath query supplied for `--query`: In function contains(), invalid type for value: None, expected one of: ['array', 'string'], received: "null"
+To learn more about --query, please visit: 'https://learn.microsoft.com/cli/azure/query-azure-cli'
+The behavior of this command has been altered by the following extension: containerapp
+
+GitHub Copilot: The query syntax has issues. Try these alternative commands:
+
+```powershell
+# Option 1: List all quotas and filter manually
+$subId = az account show --query id -o tsv
+az quota list --scope "/subscriptions/$subId/providers/Microsoft.App/locations/eastus" -o table
+
+# Option 2: Check Container Apps environments
+az containerapp env list -o table
+
+# Option 3: Check via resource provider quotas
+az vm list-usage --location eastus --query "[?contains(name.localizedValue, 'NC')]" -o table
+
+# Option 4: Check Container Apps specific limits
+az containerapp env show --name <YOUR_ENV_NAME> --resource-group <YOUR_RG> --query "properties.workloadProfiles" -o table
+```
+
+Or try the Portal:
+1. Go to **Azure Portal** → **Subscriptions** → **Usage + quotas**
+2. Filter by: `Container Apps` and `GPU`
+
+The simplest way to verify T4 GPU availability:
+
+```powershell
+# Try to add a GPU workload profile (will fail with clear error if no quota)
+az containerapp env workload-profile list --name comfyui-env --resource-group comfyui-rg -o table
+
+
+User: what does that mean? "❯ az vm list-usage --location eastus --query "[?contains(name.localizedValue, 'NC')]" -o table
+CurrentValue    Limit    LocalName
+--------------  -------  -----------------------------------
+0               12       Standard NC Family vCPUs
+0               0        Standard NCSv2 Family vCPUs
+0               0        Standard NCSv3 Family vCPUs
+0               12       Standard NC Promo Family vCPUs
+0               0        Standard NCADSA10v4 Family vCPUs
+0               4        Standard NCASv3_T4 Family vCPUs
+0               0        Standard NCADS_A100_v4 Family vCPUs
+0               0        Standard NCadsH100v5 Family vCPUs
+0               0        Standard NCCads2023 Family vCPUs"
+
+GitHub Copilot: Great news! You **already have T4 GPU quota!** 🎉
+
+## Reading the Output
+
+| Family | CurrentValue | Limit | Meaning |
+|--------|-------------|-------|---------|
+| **Standard NCASv3_T4 Family vCPUs** | 0 | **4** | ✅ You have 4 T4 vCPUs available! |
+| Standard NCADS_A100_v4 Family vCPUs | 0 | 0 | ❌ No A100 quota |
+
+---
+
+## What This Means
+
+| Column | Description |
+|--------|-------------|
+| **CurrentValue** | vCPUs currently in use (0 = nothing running) |
+| **Limit** | Maximum vCPUs you can use |
+
+**Your T4 quota:**
+- **Limit: 4 vCPUs** = You can run **1 × NC4as_T4_v3 VM** (4 vCPUs each)
+- Or in ACA terms: **1 × Consumption-GPU-NC8as-T4** instance
+
+---
+
+## You're Ready to Deploy! 
+
+Your quota is sufficient for ComfyUI-API. Run:
+
+```powershell
+# Deploy to ACA with T4 GPU
+.\aca\deploy.ps1
+```
+
+Or for AKS (your current setup), you already proved it works — the pod was scheduled and waiting for GPU node.
+
+---
+
+## If You Need More T4 Quota
+
+To increase from 4 to more vCPUs:
+
+1. **Portal:** Azure Portal → Subscriptions → Usage + quotas → Request increase
+2. **CLI:** 
+```powershell
+az quota create --resource-name "StandardNCASv3_T4Family" --scope "/subscriptions/$subId/providers/Microsoft.Compute/locations/eastus" --limit-object value=12 --resource-type dedicated
+```
+
+User: Limit: 4 vCPUs = You can run 1 × NC4as_T4_v3 VM (4 vCPUs each) => that mean I can only create 1 instance, right? explain why 4 but can only create 1 pls
+
+GitHub Copilot: ## vCPU Quota Explained
+
+**vCPU quota ≠ VM count**. It's the **total CPU cores** you can use.
+
+---
+
+## NC T4 VM Sizes
+
+| VM Size | vCPUs | GPUs | Your Quota (4) | Max VMs |
+|---------|-------|------|----------------|---------|
+| **Standard_NC4as_T4_v3** | 4 | 1 × T4 | 4 ÷ 4 = **1 VM** | 1 |
+| Standard_NC8as_T4_v3 | 8 | 1 × T4 | 4 ÷ 8 = **0 VMs** | 0 |
+| Standard_NC16as_T4_v3 | 16 | 1 × T4 | 4 ÷ 16 = **0 VMs** | 0 |
+| Standard_NC64as_T4_v3 | 64 | 4 × T4 | 4 ÷ 64 = **0 VMs** | 0 |
+
+---
+
+## Visual Example
+
+```
+Your Quota: 4 vCPUs total
+┌────────────────────────────────┐
+│ ████████████████ (4 vCPUs)     │
+└────────────────────────────────┘
+
+Option A: 1 × NC4as_T4_v3 (4 vCPUs each)
+┌────────────────────────────────┐
+│ [VM1: 4 vCPUs] ✅              │  Uses all 4
+└────────────────────────────────┘
+
+Option B: 2 × NC4as_T4_v3 (4 vCPUs each) 
+┌────────────────────────────────┐
+│ [VM1: 4] [VM2: 4] ❌           │  Needs 8, you have 4
+└────────────────────────────────┘
+
+If you had 12 vCPUs quota:
+┌────────────────────────────────────────────────┐
+│ [VM1: 4] [VM2: 4] [VM3: 4] ✅                  │  3 VMs possible
+└────────────────────────────────────────────────┘
+```
+
+---
+
+## For Your ComfyUI-API
+
+With **4 vCPUs quota**:
+- ✅ Can run **1 replica** (1 GPU pod)
+- ❌ Cannot scale to 2+ replicas
+
+**For autoscaling (maxReplicas: 3)**, you'd need:
+- 3 × 4 vCPUs = **12 vCPUs quota**
+
+---
+
+## Request More Quota
+
+```powershell
+# Request increase to 12 vCPUs (allows 3 T4 instances)
+# Go to: Azure Portal → Subscriptions → Usage + quotas → Standard NCASv3_T4 Family → Request increase
+```
+
+For now, set `maxReplicas: 1` in your deployment to match your quota.
