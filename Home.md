@@ -9,5 +9,6 @@ Welcome to the agent-engineering-experiment wiki!
 - .NET Backend Development Plugin: https://github.com/wshobson/agents/blob/main/plugins/dotnet-contribution/README.md
   - https://github.com/mjcuadrado/mjcuadrado-net-sdk/tree/main/.claude/skills/backend
 - LLM Evaluation: https://github.com/wshobson/agents/blob/main/plugins/llm-application-dev/skills/llm-evaluation/SKILL.md
+- terraform-skill: https://github.com/antonbabenko/terraform-skill
 - 
 
