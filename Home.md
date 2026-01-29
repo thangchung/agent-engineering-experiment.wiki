@@ -4,6 +4,8 @@ Welcome to the agent-engineering-experiment wiki!
 
 ## Anthropic Skills
 
+- .NET backend
+  - https://github.com/Aaronontheweb/dotnet-skills
 - Backend - Architecture Plugin: https://github.com/wshobson/agents/tree/main/plugins/backend-development
   - https://github.com/mjcuadrado/mjcuadrado-net-sdk/tree/main/.claude/skills/architecture
 - .NET Backend Development Plugin: https://github.com/wshobson/agents/blob/main/plugins/dotnet-contribution/README.md
