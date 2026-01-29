@@ -13,5 +13,6 @@ Welcome to the agent-engineering-experiment wiki!
 - LLM Evaluation: https://github.com/wshobson/agents/blob/main/plugins/llm-application-dev/skills/llm-evaluation/SKILL.md
 - terraform-skill: https://github.com/antonbabenko/terraform-skill
 - postgres: https://github.com/supabase/agent-skills
+- front-end: https://github.com/antfu/skills
 - 
 
