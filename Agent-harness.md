@@ -45,6 +45,7 @@ Ref: https://share.google/aimode/DOpVzeiO858vZOist
 - https://github.com/google-gemini/gemini-cli
 - https://github.com/langchain-ai/deepagents
 - https://nightlies.apache.org/flink/flink-agents-docs-main/docs/get-started/overview/
+- https://github.com/Azure-Samples/Azure-Language-OpenAI-Conversational-Agent-Accelerator
 - https://github.com/virattt/dexter => evals: https://github.com/virattt/dexter/tree/main/src/evals
 
 .
