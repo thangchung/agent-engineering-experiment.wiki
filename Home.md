@@ -7,6 +7,8 @@ Welcome to the agent-engineering-experiment wiki!
 - .NET backend
   - https://github.com/Aaronontheweb/dotnet-skills
   - https://github.com/novotnyllc/dotnet-artisan
+- Java - JHipter
+  - https://github.com/jdubois/dr-jskill
 - Backend - Architecture Plugin: https://github.com/wshobson/agents/tree/main/plugins/backend-development
   - https://github.com/mjcuadrado/mjcuadrado-net-sdk/tree/main/.claude/skills/architecture
 - .NET Backend Development Plugin: https://github.com/wshobson/agents/blob/main/plugins/dotnet-contribution/README.md
