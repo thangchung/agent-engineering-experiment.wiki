@@ -2,6 +2,10 @@
 
 ## Projects
 
+### Agent Skill describes business workflow (like coffeeshop ordering)
+- https://github.com/murphye/agent-skills-customer-service
+- 
+
 ### Agent Auth
 
 - https://github.com/thangchung/dickhardt-agent-auth
